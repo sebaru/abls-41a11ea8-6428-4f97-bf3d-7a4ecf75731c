@@ -45,7 +45,7 @@
   | -/VISUEL_MODE_CLIC -> _NOP;
   | - MODE_MANU        ->/MODE_MANU;
   | -                  -> MODE_MANU;
-  
+
  -/MODE_MANU . TOP_1SEC -> /* Calcul 5 fois par secondes au regard de l'active power EDF */
    { - SHELLY_EDF:EM10_ACT_POWER <   0.0 -> { - VOLTAGE_CONSIGNE + 0.2 -> VOLTAGE_CONSIGNE; } /* en cas d'injection */
      - SHELLY_EDF:EM10_ACT_POWER >=100.0 -> { - VOLTAGE_CONSIGNE - 0.1 -> VOLTAGE_CONSIGNE; } /* en cas de conso excessive */
