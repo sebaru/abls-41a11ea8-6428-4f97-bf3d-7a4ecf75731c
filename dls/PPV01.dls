@@ -45,7 +45,7 @@
     }
 
 /* Gestion du blackout par le temps */
- - _HEURE >= 22:00 + _HEURE <= 05:00 -> M_TIME_BLACKOUT;
+ - _HEURE >= 17:30 + _HEURE <= 08:00 -> M_TIME_BLACKOUT;
  
 /* Bouton de commande du user blackout */
  switch
