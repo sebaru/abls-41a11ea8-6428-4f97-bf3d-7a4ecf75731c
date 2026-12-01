@@ -22,7 +22,7 @@
 
  - IO_COMM -> VISU_THREAD(mode="checked", libelle="OZOTV2ND connecté");
  -/IO_COMM -> MEMSA_DEFAUT, MEMSSP_DANGER,
-              VISU_THREAD(mode="unchecked", cligno, libelle="OZOTV2ND déconnecté"),
+              VISU_THREAD(mode="unchecked", libelle="OZOTV2ND déconnecté"),
               MSG_COMM_NOK;
 
 /* Pilotage des bits de remontées */
