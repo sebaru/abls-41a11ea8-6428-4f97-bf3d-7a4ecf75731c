@@ -15,7 +15,6 @@
   #define MSG_SOURCE_ENERGIE_LOCK       <-> _MSG(type=etat,libelle="Source d'énergie lockée");
   #define VISUEL_SOURCE_ENERGIE         <-> _I(forme="energie",mode="edf",libelle="Energie Source");
  
-  #define MSG_VERROU_TEMP_BALLON_TB     <-> _MSG(type=defaut,libelle="Température ballon trop basse ($TEMP:BALLON_HAUT): Chauffe impossible.", notif_sms);
   #define MSG_VERROU_TEMP_JARDIN_TH     <-> _MSG(type=etat,libelle="Temp. jardin trop haute ($TEMP:JARDIN): Chauffe en arret prioritaire.", notif_sms);
   #define MSG_VERROU_TEMP_MUR_SUD       <-> _MSG(type=etat,libelle="Temp. mur sud trop basse ($TEMP:MUR_SUD): Chauffe en marche forcée.", notif_sms);
   #define MSG_VERROU_OUVRANT_NOT_CLOSED <-> _MSG(type=defaut,libelle="Un ouvrant est ouvert: Chauffe en arret prioritaire.", notif_sms);
@@ -36,7 +35,6 @@
   #define DMD_EXT_CHAUFFE           <-> _B(libelle="Demande exterieure de chauffe");
 
   #define ME_WANT_CHAUFFAGE         <-> _B(libelle="Etat attendu du TL (0=ouvert, 1=ferme)");
-  #define VERROU_TEMP_BALLON_TB     <-> _B(libelle="Verrou de temperature ballon trop basse");
   #define VERROU_TEMP_JARDIN_TH     <-> _B(libelle="Verrou de temperature jardin trop haute");
   #define VERROU_TEMP_MUR_SUD       <-> _B(libelle="Verrou de temperature mur sud trop basse");
   #define VERROU_OUVRANT_NOT_CLOSED <-> _B(libelle="Verrou: un des ouvrants est ouvert");
@@ -98,10 +96,6 @@
 /****************************/
 /* Critères de verrouillage */
 /****************************/ 
-  - TEMP:BALLON_HAUT <= 30.0 -- daa=3000 -> VERROU_TEMP_BALLON_TB; /* Verrou si température basse plus de 5 minutes */
-  - TEMP:BALLON_HAUT >  30.0 ->/VERROU_TEMP_BALLON_TB;
-  - VERROU_TEMP_BALLON_TB    -> MSG_VERROU_TEMP_BALLON_TB;
-
   - TEMP:JARDIN >=20.0    -> VERROU_TEMP_JARDIN_TH;
   - TEMP:JARDIN < 19.0    ->/VERROU_TEMP_JARDIN_TH;
   - VERROU_TEMP_JARDIN_TH -> MSG_VERROU_TEMP_JARDIN_TH;
@@ -161,7 +155,6 @@
      { switch
         | - VERROU_TEMP_MUR_SUD                       -> ME_WANT_CHAUFFAGE;  /* Chauffage obligatoire si temp ext < 2° */
         | - DMD_EXT_CHAUFFE                           -> ME_WANT_CHAUFFAGE;  /* Si demande de chauffe externe */
-        | - VERROU_TEMP_BALLON_TB                     ->/ME_WANT_CHAUFFAGE;  /* Si verrou temp trop basse ballon */
         | - SECURITE:MODE_VALISE                        ->/ME_WANT_CHAUFFAGE;  /* si personne a la maison */
         | - SECURITE:MODE_AVION                         ->/ME_WANT_CHAUFFAGE;  /* si personne a la maison */
         | - _HEURE >= 05:30 . _HEURE <= 07:00         -> ME_WANT_CHAUFFAGE;  /* Chauffage obligatoire de 5 à 8 pour la salle de bain ! */
