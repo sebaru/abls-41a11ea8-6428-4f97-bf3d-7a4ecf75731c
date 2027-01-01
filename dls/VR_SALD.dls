@@ -21,6 +21,7 @@
 /* 25/04/2025 Ajout de ODLS_STOP                                                                                              */
 /* 12/11/2025 Ajout de ODLS_AUTO                                                                                              */
 /* 29/11/2025 Remplacement de AUTO/MANU par LOCKED/UNLOCKED                                                                   */
+/* 01/01/2027 Migration ODLS_OUVRE/FERME/STOP en _TRIGGER TRIG_OUVRE/FERME/STOP                                               */
 /******************************************************************************************************************************/
 
  #define BP_OUVRE    <-> _DI; /* Bouton Poussoir Ouverture Volet Roulant */
@@ -31,9 +32,9 @@
  #define OTXT_UNLOCK <-> _DI(map_sms="VR_SALD unlock"); /* Ordre TXT d'engagement du mode automatique */
  #define OTXT_LOCK   <-> _DI(map_sms="VR_SALD lock"); /* Ordre TXT de désengagement du mode automatique */
 
- #define ODLS_OUVRE  <-> _DI; /* Demande DLS d'ouverture */
- #define ODLS_FERME  <-> _DI; /* Demande DLS de fermeture */
- #define ODLS_STOP   <-> _DI; /* Demande DLS de fermeture */
+ #define TRIG_OUVRE  <-> _TRIGGER(libelle="Demande DLS d'ouverture");
+ #define TRIG_FERME  <-> _TRIGGER(libelle="Demande DLS de fermeture");
+ #define TRIG_STOP   <-> _TRIGGER(libelle="Demande DLS d'arrêt");
 
  #define OVOC_OUVRE  <-> _DI; /* Demande VOCALE d'ouverture */
  #define OVOC_FERME  <-> _DI; /* Demande VOCALE de fermeture */
@@ -106,9 +107,9 @@
       | -                                -> _NOP;
    }
 /**************************************** Détection demande d'ouverture ou fermeture (a positionner apres stop) ***************/
- - CMD_STOP . (ODLS_OUVRE + OVOC_OUVRE + OTXT_OUVRE) -> CMD_OUVRE;
- - CMD_STOP . (ODLS_FERME + OVOC_FERME + OTXT_FERME) -> CMD_FERME;
- - ODLS_STOP -> CMD_STOP;
+ - CMD_STOP . (TRIG_OUVRE + OVOC_OUVRE + OTXT_OUVRE) -> CMD_OUVRE;
+ - CMD_STOP . (TRIG_FERME + OVOC_FERME + OTXT_FERME) -> CMD_FERME;
+ - TRIG_STOP -> CMD_STOP;
 
 /*************************************************** En mode automatique ******************************************************/
 /* - MODE_AUTO . CMD_STOP . xx -> /CMD_STOP, CMD_FERME; */
