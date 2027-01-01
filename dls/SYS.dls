@@ -1,22 +1,47 @@
-       /* 1.dls: Pilotage Chauffe EAU */
- #define OSMS_TEST                <-> _E; /* Réception de la commande SMS 'test' */
- #define DI_TEST_WAGO             <-> _AI;
- #define MSG_TEST                 <-> _MSG(type=etat,libelle="Message de test !");
- #define MSG_OUT_OF_MEMORY        <-> _MSG(type=alarme,libelle="Running out of memory !");
- #define MSG_MQTT_CONNECTED       <-> _MSG(type=etat,libelle="MQTT API connecté");
- #define MSG_MQTT_DISCONNECTED    <-> _MSG(type=defaut,libelle="Connexion au MQTT API perdue");
- #define MSG_TEST2                <-> _MSG(type=etat,libelle="Message de test 2");
- #define BI_TEST <-> _B(libelle="test");
- 
- #define STARTED <-> _MSG(type=etat,libelle="Started !");
- 
- - _TRUE -> STARTED;
- - MAXRSS > 100000 -> MSG_OUT_OF_MEMORY;
- - MQTT_CONNECTED -> MSG_MQTT_CONNECTED; 
- -/MQTT_CONNECTED -> MSG_MQTT_DISCONNECTED; 
+/******************************************************************************************************************************/
+/* Module DLS de gestion de l'agent 'DLS'                                                                                     */
+/* Auteurs : Sébastien Lefevre - sebastien.lefevre@abls-habitat.fr                                                            */
+/* Date : 05/10/2026                                                                                                          */
+/******************************************************************************************************************************/
 
- /*-/BI_TEST -- daa=100 -> BI_TEST, SALON_ECL:ODLS_WANT_ON;
- - BI_TEST -- daa=100 ->/BI_TEST, SALON_ECL:ODLS_WANT_OFF;*/
- 
- /*- OSMS_TEST + _HEURE = 21:42 + TOP_1MIN -> MSG_TEST;*/
-   
+/*------------------------------------------ Définition des bits permanents du module ----------------------------------------*/
+/* IO_COMM:      Bit de communication positionné par l'agent lui-meme                                                         */
+ #define IO_COMM      <-> _WATCHDOG(libelle="Etat communication avec le module DLS SYS");
+ #define MSG_COMM_NOK <-> _MSG(type=danger, libelle="Module DLS SYS hors service", notif_sms=yes, notif_chat=yes );
+
+/* Bits communs créés par chaque agent */
+ #define TOUR_PAR_SEC    <-> _AI(libelle="Nombre de tours par seconde");
+ #define MEMORY_RSS      <-> _AI(libelle="Mémoire RSS");
+ #define MEMORY_VIRTUAL  <-> _AI(libelle="Mémoire virtuelle");
+ #define LOG_PAR_MIN     <-> _AI(libelle="Logs par minute");
+
+/* Bits créés par l'agent DLS */
+ #define BIT_PAR_MIN     <-> _AI(libelle="Nombre de changements d'état par minute");
+ #define TOP_1MIN        <-> _TRIGGER(libelle="Impulsion toutes les minutes");
+ #define TOP_1SEC        <-> _TRIGGER(libelle="Impulsion toutes les secondes");
+ #define TOP_5SEC        <-> _TRIGGER(libelle="Impulsion toutes les 5 secondes");
+ #define TOP_10SEC       <-> _TRIGGER(libelle="Impulsion toutes les 10 secondes");
+ #define TOP_2HZ         <-> _TRIGGER(libelle="Impulsion toutes les demi-secondes");
+ #define TOP_5HZ         <-> _TRIGGER(libelle="Impulsion toutes les 1/5 secondes");
+ #define MQTT_CONNECTED  <-> _B(libelle="TRUE si l'agent est connecté au MQTT");
+ #define FLIPFLOP_2SEC   <-> _B(libelle="Créneaux d'une durée de deux secondes");
+ #define FLIPFLOP_1SEC   <-> _B(libelle="Créneaux d'une durée d'une seconde");
+ #define FLIPFLOP_2HZ    <-> _B(libelle="Créneaux d'une durée d'une demi seconde");
+ #define FLIPFLOP_5HZ    <-> _B(libelle="Créneaux d'une durée d'un 5ième de seconde");
+ #define TOP_ALERTE_1    <-> _TRIGGER(libelle="Demande d'alerte priorité 1");
+ #define TOP_ALERTE_2    <-> _TRIGGER(libelle="Demande d'alerte priorité 2");
+
+/*------------------------------------------ Définition des bits locaux au module --------------------------------------------*/
+ #define VISU_THREAD  <-> _I(forme="check", libelle="Module DLS");
+
+/*------------------------------------------------- Logique fonctionnelle ----------------------------------------------------*/
+
+ - IO_COMM -> VISU_THREAD(mode="checked", libelle="SYS connecté");
+ -/IO_COMM -> MEMSA_DEFAUT, MEMSSP_DANGER,
+              VISU_THREAD(mode="unchecked", libelle="SYS déconnecté"),
+              MSG_COMM_NOK;
+
+/* Pilotage des bits de remontées */
+ - _TRUE -> MEMSSB_VEILLE;
+
+/*----------------------------------------------------------------------------------------------------------------------------*/
