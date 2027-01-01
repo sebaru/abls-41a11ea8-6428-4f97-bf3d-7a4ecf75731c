@@ -9,13 +9,13 @@
  #define WTD_VANNE_MANOEUVRE  <-> _WATCHDOG(libelle="Watchdog de manoeuvre vanne", consigne=200 );
  #define B_MTCE               <-> _B (libelle="TRUE si la vanne est en maintenance");
 
- #define DI_DLS_WANT_TO_OPEN  <->_DI ( libelle="Demande d'ouverture de la vanne via DLS");
- #define DI_DLS_WANT_TO_CLOSE <->_DI ( libelle="Demande de fermeture de la vanne via DLS");
+ #define TRIG_OPEN  <->_TRIGGER ( libelle="Demande d'ouverture de la vanne via DLS");
+ #define TRIG_CLOSE <->_TRIGGER ( libelle="Demande de fermeture de la vanne via DLS");
 
  #define MSG_VANNE_IS_OPENING <-> _MSG(type=etat,libelle="Vanne en cours d'ouverture");
  #define MSG_VANNE_IS_CLOSING <-> _MSG(type=etat,libelle="Vanne en cours de fermeture");
- #define MSG_VANNE_IS_OPENED  <-> _MSG(type=etat,libelle="Vanne fermée");
- #define MSG_VANNE_IS_CLOSED  <-> _MSG(type=etat,libelle="Vanne ouverte");
+ #define MSG_VANNE_IS_OPENED  <-> _MSG(type=etat,libelle="Vanne ouverte");
+ #define MSG_VANNE_IS_CLOSED  <-> _MSG(type=etat,libelle="Vanne fermée");
 
 /******************************************/
 /* Gestion de la vanne arrosage PELOUSE   */
@@ -25,8 +25,8 @@
        | -/B_VANNE_WANTED -> B_VANNE_WANTED;
        | -                ->/B_VANNE_WANTED;
     }
- - /WTD_VANNE_MANOEUVRE ./B_MTCE . DI_DLS_WANT_TO_OPEN  -> B_VANNE_WANTED;
- - /WTD_VANNE_MANOEUVRE ./B_MTCE . DI_DLS_WANT_TO_CLOSE ->/B_VANNE_WANTED;
+ - /WTD_VANNE_MANOEUVRE ./B_MTCE . TRIG_OPEN  -> B_VANNE_WANTED;
+ - /WTD_VANNE_MANOEUVRE ./B_MTCE . TRIG_CLOSE ->/B_VANNE_WANTED;
 
  switch
   | -/VISUEL_VANNE_LONGCLIC -> _NOP;
