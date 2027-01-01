@@ -10,34 +10,34 @@
  #link SALON_ECL:VISU_POS_TL;
  #link SALON_PCC:VISU_POS_TL;
  
- #define O_DLS_ALL_OFF <-> _DI; /* Ordre de toute eteindre depuis DLS */
- #define O_DLS_ALL_ON  <-> _DI; /* Ordre de toute allumer  depuis DLS */
+ #define TRIG_ALL_OFF <-> _TRIGGER(libelle="Ordre de toute eteindre depuis DLS");
+ #define TRIG_ALL_ON  <-> _TRIGGER(libelle="Ordre de toute allumer depuis DLS");
     
  - _TRUE -> VISU_BOUTON_ALL_ON, VISU_BOUTON_ALL_OFF;
  
- - VISU_BOUTON_ALL_OFF_CLIC + O_DLS_ALL_OFF -> 
-                               CHRDC_ECL:ODLS_WANT_OFF,
-                               COUR_ECL:ODLS_WANT_OFF,
-                               JARDIN_ECL:ODLS_WANT_OFF,
-                               CUISINE_ECL:ODLS_WANT_OFF,
-                               GRENIER_ECL:ODLS_WANT_OFF,
-                               GRENIER_PCC:ODLS_WANT_OFF,
-                               SALON_ECL:ODLS_WANT_OFF,
-                               SALON_PCC:ODLS_WANT_OFF;
+ - VISU_BOUTON_ALL_OFF_CLIC + TRIG_ALL_OFF -> 
+                               CHRDC_ECL:TRIG_OFF,
+                               COUR_ECL:TRIG_OFF,
+                               JARDIN_ECL:TRIG_OFF,
+                               CUISINE_ECL:TRIG_OFF,
+                               GRENIER_ECL:TRIG_OFF,
+                               GRENIER_PCC:TRIG_OFF,
+                               SALON_ECL:TRIG_OFF,
+                               SALON_PCC:TRIG_OFF;
  
-  - VISU_BOUTON_ALL_ON_CLIC + O_DLS_ALL_ON ->
-                               CHRDC_ECL:ODLS_WANT_ON,
-                               COUR_ECL:ODLS_WANT_ON,
-                               JARDIN_ECL:ODLS_WANT_ON,
-                               CUISINE_ECL:ODLS_WANT_ON,
-                               GRENIER_ECL:ODLS_WANT_ON,
-                               GRENIER_PCC:ODLS_WANT_ON,
-                               SALON_ECL:ODLS_WANT_ON,
-                               SALON_PCC:ODLS_WANT_ON;
+  - VISU_BOUTON_ALL_ON_CLIC + TRIG_ALL_ON ->
+                               CHRDC_ECL:TRIG_ON,
+                               COUR_ECL:TRIG_ON,
+                               JARDIN_ECL:TRIG_ON,
+                               CUISINE_ECL:TRIG_ON,
+                               GRENIER_ECL:TRIG_ON,
+                               GRENIER_PCC:TRIG_ON,
+                               SALON_ECL:TRIG_ON,
+                               SALON_PCC:TRIG_ON;
                                
   - SECURITE:MODE_AVION ->
     {
-      - METEO_API:SUNSET   -> SALON_ECL:ODLS_WANT_ON;
-      - _HEURE = 22:00 -> SALON_ECL:ODLS_WANT_OFF;
+      - METEO_API:SUNSET   -> SALON_ECL:TRIG_ON;
+      - _HEURE = 22:00 -> SALON_ECL:TRIG_OFF;
     }
     
