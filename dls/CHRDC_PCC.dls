@@ -35,9 +35,9 @@
  #define OTXT_WANT_OFF        <-> _DI; /* Demande SMS d'extinction TL */
  #define OVOC_WANT_OFF        <-> _DI; /* Demande VOCALE d'extinction TL */
  #define OVOC_WANT_ON         <-> _DI; /* Demande VOCALE d'allumage TL */
- #define ODLS_WANT_OFF        <-> _DI; /* Demande DLS d'extinction TL */
- #define ODLS_WANT_ON         <-> _DI; /* Demande DLS d'allumage TL */
- #define ODLS_WANT_TOGGLE     <-> _DI; /* Demande DLS de bascule du TL */
+ #define TRIG_OFF        <-> _TRIGGER(libelle="Demande DLS d'extinction TL");
+ #define TRIG_ON         <-> _TRIGGER(libelle="Demande DLS d'allumage TL");
+ #define TRIG_TOGGLE     <-> _TRIGGER(libelle="Demande DLS de bascule du TL");
  #define VISU_POS_TL_CLIC     <-> _DI; /* Appui sur VISU_POS_TL */
 
 /* Bits de production du module */
@@ -74,8 +74,8 @@
                                         /*******************************************/
 
 /* CALCUL ETAT ATTENDU TELERUPTEUR */
-  - /ME_MTCE . MEMSA_OK. /MO_ACT_TELE . (OTXT_WANT_ON  + ODLS_WANT_ON  + VISU_POS_TL_CLIC + ODLS_WANT_TOGGLE + OVOC_WANT_ON ). /POS_TL -> ME_WANT_TL, MO_ACT_TELE;
-  - /ME_MTCE . MEMSA_OK. /MO_ACT_TELE . (OTXT_WANT_OFF + ODLS_WANT_OFF + VISU_POS_TL_CLIC + ODLS_WANT_TOGGLE + OVOC_WANT_OFF).  POS_TL ->/ME_WANT_TL, MO_ACT_TELE;
+  - /ME_MTCE . MEMSA_OK. /MO_ACT_TELE . (OTXT_WANT_ON  + TRIG_ON  + VISU_POS_TL_CLIC + TRIG_TOGGLE + OVOC_WANT_ON ). /POS_TL -> ME_WANT_TL, MO_ACT_TELE;
+  - /ME_MTCE . MEMSA_OK. /MO_ACT_TELE . (OTXT_WANT_OFF + TRIG_OFF + VISU_POS_TL_CLIC + TRIG_TOGGLE + OVOC_WANT_OFF).  POS_TL ->/ME_WANT_TL, MO_ACT_TELE;
 
 /* PILOTAGE TELE SUR COMMANDE DE MANOEUVRE */
   - MEMSA_OK. MO_ACT_TELE -> TR_IMP, TR_DEF;
@@ -86,7 +86,7 @@
   - TR_DEF -> /MO_ACT_TELE;
 
 /* Auto OFF */
-  - 18000 > 0 . POS_TL -- daa=18000 -> MSG_OFF_BY_AUTO_OFF, ODLS_WANT_OFF;
+  - 18000 > 0 . POS_TL -- daa=18000 -> MSG_OFF_BY_AUTO_OFF, TRIG_OFF;
 
                                          /*******************************************/
 /*****************************************            DEFAUTS ET ALARMES            ******************************************/
