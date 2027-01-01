@@ -30,7 +30,8 @@
  #define FLIPFLOP_5HZ    <-> _B(libelle="Créneaux d'une durée d'un 5ième de seconde");
  #define TOP_ALERTE_1    <-> _TRIGGER(libelle="Demande d'alerte priorité 1");
  #define TOP_ALERTE_2    <-> _TRIGGER(libelle="Demande d'alerte priorité 2");
-
+ #define MSG_10SEC       <-> _MSG ( type=etat, libelle= "MSG 10 secondes" );
+ 
 /*------------------------------------------ Définition des bits locaux au module --------------------------------------------*/
  #define VISU_THREAD  <-> _I(forme="check", libelle="Module DLS");
 
@@ -41,6 +42,8 @@
               VISU_THREAD(mode="unchecked", libelle="SYS déconnecté"),
               MSG_COMM_NOK;
 
+ - TOP_10SEC -> MSG_10SEC;
+ 
 /* Pilotage des bits de remontées */
  - _TRUE -> MEMSSB_VEILLE;
 
